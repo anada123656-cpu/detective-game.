@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Архив Улик — Детективная головоломка</title>
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div id="screen-menu" class="card">
+      <div class="tag">ДЕТЕКТИВНОЕ БЮРО • ОТДЕЛ ДЕДУКЦИИ</div>
+      <h1>Архив Улик</h1>
+      <p class="sub">Сопоставляйте факты, исключайте невозможные варианты и расставляйте подозреваемых по местам.</p>
+      <div class="rules">
+        <strong>Правила расследования:</strong>
+        <ul>
+          <li>Нажмите на карточку персонажа, затем на пустое место на сцене (или перетащите её).</li>
+          <li>Следите за блокнотом улик справа: зелёный цвет означает, что условие выполнено.</li>
+          <li>Раскройте все 4 дела и наберите максимум очков.</li>
+        </ul>
+      </div>
+      <button id="btn-start" class="btn btn-red" type="button" onclick="startNew()">Начать расследование</button>
+    </div>
+
+    <!-- ИГРОВОЙ ЭКРАН -->
+    <div id="screen-game" class="hidden">
+      <div class="topbar">
+        <button id="btn-menu" class="btn btn-ghost" type="button" onclick="openScreen('menu')">← В меню</button>
+        <div id="lvl-text">Дело 1 из 4</div>
+        <div class="score-pill">Очки: <strong id="score-text">100</strong></div>
+      </div>
+
+      <div class="board-layout">
+        <div class="panel">
+          <h2 id="case-title">Дело №1</h2>
+          <p id="case-desc" class="desc"></p>
+          <div id="slots-box" class="slots"></div>
+          <strong>Подозреваемые и свидетели:</strong>
+          <div id="pool-box" class="pool"></div>
+          <div class="actions">
+            <button id="btn-reset" class="btn btn-beige" type="button" onclick="resetCurrent()">Сбросить</button>
+            <button id="btn-hint" class="btn btn-beige" type="button" onclick="useHint()">Подсказка (-30)</button>
+            <button id="btn-check" class="btn btn-red" type="button" onclick="checkSolution()" disabled>Закрыть дело</button>
+          </div>
+          <div id="status-msg" class="msg"></div>
+        </div>
+
+        <div class="notebook">
+          <h3>Блокнот улик</h3>
+          <ul id="clues-box" class="clues"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ПОБЕДЫ -->
+    <div id="screen-win" class="card hidden">
+      <div class="tag">ДЕЛО ЗАКРЫТО</div>
+      <h1>Расследование завершено!</h1>
+      <p class="sub">Вы успешно раскрыли все 4 дела детективного бюро!</p>
+      <div class="final-box">
+        <span>Итоговый счёт дедукции:</span>
+        <strong id="final-score">0</strong>
+      </div>
+      <button id="btn-restart" class="btn btn-red" type="button" onclick="startNew()">Начать игру заново</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
